@@ -1,6 +1,8 @@
 // Fichier : lib/screens/product_detail_screen.dart
 import 'package:flutter/material.dart';
+
 import '../models/product.dart';
+import '../widgets/product_image.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   static const String routeName = '/product-detail';
@@ -26,10 +28,11 @@ class ProductDetailScreen extends StatelessWidget {
                 color: Colors.indigo.shade50,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                Icons.devices_other,
-                size: 72,
-                color: Colors.indigo.shade400,
+              clipBehavior: Clip.antiAlias,
+              child: ProductImage(
+                product: product,
+                fallbackIcon: Icons.devices_other,
+                iconSize: 72,
               ),
             ),
             const SizedBox(height: 20),
